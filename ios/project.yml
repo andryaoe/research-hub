@@ -11,9 +11,8 @@ targets:
     type: application
     platform: iOS
     sources:
-      - path: App
-      - path: ../data/knowledge.db
-        buildPhase: resources
+      - App
+      - Resources
     dependencies:
       - package: OfflineResearchCore
     settings:

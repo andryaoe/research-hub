@@ -22,6 +22,8 @@ jobs:
       - name: Generate Xcode Project & Build iOS App
         working-directory: ios
         run: |
+          mkdir -p Resources
+          cp ../data/knowledge.db Resources/knowledge.db
           xcodegen generate
           xcodebuild -project OfflineResearch.xcodeproj \
             -scheme OfflineResearch \
