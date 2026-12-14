@@ -17,6 +17,17 @@ EXTRA_TITLES = [
     "Late Bronze Age collapse", "Fall of the Western Roman Empire",
 ]
 
+CATEGORIES = [
+    ("Category:Artificial intelligence", "AI & Tech"),
+    ("Category:Distributed computing", "Crypto & Systems"),
+    ("Category:Cryptography", "Crypto & Systems"),
+    ("Category:Quantum mechanics", "Physics"),
+    ("Category:Molecular biology", "Biology & Med"),
+    ("Category:First aid", "Biology & Med"),
+    ("Category:Macroeconomics", "Economics"),
+    ("Category:Ancient history", "History"),
+]
+
 def api_get(params):
     qs = urllib.parse.urlencode(params)
     url = f"https://en.wikipedia.org/w/api.php?{qs}"
@@ -24,45 +35,39 @@ def api_get(params):
     with urllib.request.urlopen(req, timeout=15) as resp:
         return json.loads(resp.read().decode("utf-8"))
 
-def fetch_vital_titles(limit=950):
-    titles = list(EXTRA_TITLES)
-    seen = set(titles)
-    plcontinue = None
-    while len(titles) < limit:
-        params = {
-            "action": "query",
-            "titles": "Wikipedia:Vital_articles/Level/3",
-            "prop": "links",
-            "plnamespace": "0",
-            "pllimit": "500",
-            "format": "json",
-        }
-        if plcontinue:
-            params["plcontinue"] = plcontinue
-        data = api_get(params)
-        pages = data.get("query", {}).get("pages", {})
-        for page in pages.values():
-            for link in page.get("links", []):
-                t = link.get("title", "")
-                if t and t not in seen:
-                    seen.add(t)
-                    titles.append(t)
-                    if len(titles) >= limit:
-                        break
-        plcontinue = data.get("continue", {}).get("plcontinue")
-        if not plcontinue:
-            break
-    return titles
+def fetch_titles_from_categories(per_cat=120):
+    title_to_cat = {t: "Core Topic" for t in EXTRA_TITLES}
+    for cat_title, label in CATEGORIES:
+        try:
+            data = api_get({
+                "action": "query",
+                "list": "categorymembers",
+                "cmtitle": cat_title,
+                "cmnamespace": "0",
+                "cmlimit": str(per_cat),
+                "format": "json",
+            })
+            members = data.get("query", {}).get("categorymembers", [])
+            for m in members:
+                t = m.get("title", "")
+                if t and t not in title_to_cat:
+                    title_to_cat[t] = label
+            print(f"   + {cat_title}: {len(members)} titles")
+        except Exception as e:
+            print(f"   ! {cat_title} error: {e}")
+    return title_to_cat
 
-def fetch_batch(batch):
+def fetch_batch(batch_items):
+    titles = [t for t, _ in batch_items]
+    cat_map = {t: c for t, c in batch_items}
     params = {
         "action": "query",
         "prop": "extracts",
         "exintro": "1",
         "explaintext": "1",
-        "exlimit": str(len(batch)),
+        "exlimit": str(len(titles)),
         "redirects": "1",
-        "titles": "|".join(batch),
+        "titles": "|".join(titles),
         "format": "json",
     }
     data = api_get(params)
@@ -74,17 +79,18 @@ def fetch_batch(batch):
             out.append({
                 "id": title.lower().replace(" ", "_"),
                 "title": title,
-                "source": "Wikipedia Vital (Offline Pack)",
-                "category": "Encyclopedia",
+                "source": "Wikipedia (Offline Pack)",
+                "category": cat_map.get(title, "Encyclopedia"),
                 "content": extract,
             })
     return out
 
-print("1. Fetching Vital Articles title list...")
-titles = fetch_vital_titles(950)
-print(f"   Collected {len(titles)} titles. Downloading extracts in parallel...")
+print("1. Fetching titles from 8 Wikipedia categories...")
+title_to_cat = fetch_titles_from_categories(120)
+items = list(title_to_cat.items())
+print(f"   Total unique titles: {len(items)}. Downloading extracts in parallel...")
 
-batches = [titles[i:i+20] for i in range(0, len(titles), 20)]
+batches = [items[i:i+20] for i in range(0, len(items), 20)]
 articles = []
 with ThreadPoolExecutor(max_workers=8) as pool:
     futures = [pool.submit(fetch_batch, b) for b in batches]
@@ -96,10 +102,7 @@ with ThreadPoolExecutor(max_workers=8) as pool:
         if idx % 10 == 0 or idx == len(batches):
             print(f"   Progress: {idx}/{len(batches)} batches ({len(articles)} articles)")
 
-# Deduplicate by id
-unique = {}
-for a in articles:
-    unique[a["id"]] = a
+unique = {a["id"]: a for a in articles}
 final_articles = list(unique.values())
 
 db_path = Path("data/knowledge.db")
