@@ -1,99 +1,94 @@
 import json
-import os
 import sqlite3
+import urllib.request
+import urllib.parse
 from pathlib import Path
 
-ARTICLES = [
-    {
-        "id": "late-bronze-age-collapse",
-        "title": "Late Bronze Age Collapse",
-        "source": "Wikipedia Vital Articles",
-        "category": "History",
-        "content": (
-            "The Late Bronze Age collapse (~1200-1150 BCE) was a rapid systemic breakdown "
-            "of Mediterranean and Near Eastern civilizations including Mycenaean Greece, "
-            "the Hittite Empire, and Ugarit. Pollen and paleoclimate records indicate a "
-            "prolonged multi-century megadrought across the Eastern Mediterranean, which "
-            "triggered famine, disrupted tin and copper trade routes required for bronze, "
-            "and coincided with Sea Peoples migrations and internal palace rebellions."
-        ),
-    },
-    {
-        "id": "photosynthesis-vs-respiration",
-        "title": "Photosynthesis vs. Cellular Respiration",
-        "source": "OpenStax Biology 2e",
-        "category": "Biology",
-        "content": (
-            "Photosynthesis converts solar energy, carbon dioxide, and water into glucose "
-            "and oxygen inside chloroplasts (an endergonic, anabolic process). Cellular "
-            "respiration breaks down glucose and oxygen inside mitochondria to produce ATP, "
-            "carbon dioxide, and water (an exergonic, catabolic process), yielding roughly "
-            "30 to 32 ATP molecules per glucose molecule via glycolysis, the Krebs cycle, "
-            "and oxidative phosphorylation."
-        ),
-    },
-    {
-        "id": "byzantine-fault-tolerance",
-        "title": "Byzantine Fault Tolerance (BFT)",
-        "source": "arXiv CS.DC / Lamport 1982",
-        "category": "Computer Science",
-        "content": (
-            "Byzantine Fault Tolerance is the ability of a distributed system to reach "
-            "consensus even when some nodes fail or send conflicting malicious messages. "
-            "In an asynchronous or unauthenticated model, tolerating f Byzantine nodes "
-            "requires at least 3f + 1 total nodes so honest nodes maintain a strict quorum."
-        ),
-    },
-    {
-        "id": "mixture-of-experts-moe",
-        "title": "Mixture of Experts (MoE) for Edge Devices",
-        "source": "AI Systems Reference",
-        "category": "AI Architecture",
-        "content": (
-            "Mixture of Experts (MoE) replaces dense feed-forward layers with multiple "
-            "specialized expert sub-networks and a learned gating router. Per token, only "
-            "a sparse subset of experts (e.g., 1B-3B active parameters out of 35B-100B total) "
-            "is activated, allowing high factual capacity while keeping per-token compute "
-            "low when inactive weights are streamed from flash storage."
-        ),
-    },
-    {
-        "id": "fall-of-western-rome",
-        "title": "Fall of the Western Roman Empire",
-        "source": "Wikipedia Vital Articles",
-        "category": "History",
-        "content": (
-            "The Western Roman Empire collapsed in 476 CE under compounding pressures: "
-            "currency debasement and severe inflation, heavy taxation, civil wars over "
-            "succession, administrative split between East and West, reliance on federated "
-            "mercenary armies, and sustained Germanic migrations."
-        ),
-    },
-    {
-        "id": "hypothermia-first-aid",
-        "title": "First Aid for Hypothermia",
-        "source": "Field Survival & First Aid Pack",
-        "category": "Medical",
-        "content": (
-            "Hypothermia occurs when core body temperature falls below 35 C (95 F). "
-            "Immediate offline first aid: move the casualty to dry shelter, remove wet "
-            "clothing, insulate from cold ground, and apply gentle rewarming to the core "
-            "(chest, neck, groin). Do not rub extremities vigorously or give alcohol."
-        ),
-    },
-    {
-        "id": "nuclear-fusion-vs-fission",
-        "title": "Nuclear Fusion vs. Nuclear Fission",
-        "source": "OpenStax Physics",
-        "category": "Physics",
-        "content": (
-            "Nuclear fission splits heavy nuclei such as Uranium-235 into lighter fragments, "
-            "releasing energy and long-lived radioactive waste. Nuclear fusion combines light "
-            "nuclei like deuterium and tritium at extreme temperatures (>100 million K) into "
-            "helium, yielding higher energy density per kilogram with minimal long-lived waste."
-        ),
-    },
+TOPICS = [
+    # Tech, AI & Crypto
+    ("Artificial_intelligence", "AI & Tech"),
+    ("Machine_learning", "AI & Tech"),
+    ("Mixture_of_experts", "AI & Tech"),
+    ("Large_language_model", "AI & Tech"),
+    ("Transformer_(deep_learning_architecture)", "AI & Tech"),
+    ("Retrieval-augmented_generation", "AI & Tech"),
+    ("Quantization_(signal_processing)", "AI & Tech"),
+    ("Bitcoin", "Crypto & Systems"),
+    ("Ethereum", "Crypto & Systems"),
+    ("Blockchain", "Crypto & Systems"),
+    ("Byzantine_fault", "Crypto & Systems"),
+    ("Zero-knowledge_proof", "Crypto & Systems"),
+    ("Cryptography", "Crypto & Systems"),
+    ("Distributed_computing", "Crypto & Systems"),
+    ("SQLite", "AI & Tech"),
+    ("Linux", "AI & Tech"),
+    # Science & Physics
+    ("Quantum_computing", "Physics"),
+    ("Quantum_mechanics", "Physics"),
+    ("General_relativity", "Physics"),
+    ("Nuclear_fusion", "Physics"),
+    ("Nuclear_fission", "Physics"),
+    ("Thermodynamics", "Physics"),
+    ("Electromagnetism", "Physics"),
+    ("Semiconductor", "Physics"),
+    ("Solar_energy", "Physics"),
+    # Biology & Medicine
+    ("Photosynthesis", "Biology & Med"),
+    ("Cellular_respiration", "Biology & Med"),
+    ("DNA", "Biology & Med"),
+    ("CRISPR", "Biology & Med"),
+    ("Immune_system", "Biology & Med"),
+    ("Vaccine", "Biology & Med"),
+    ("Antibiotic", "Biology & Med"),
+    ("Hypothermia", "Biology & Med"),
+    ("Dehydration", "Biology & Med"),
+    ("Cardiopulmonary_resuscitation", "Biology & Med"),
+    ("First_aid", "Biology & Med"),
+    # History & Economics
+    ("Late_Bronze_Age_collapse", "History"),
+    ("Fall_of_the_Western_Roman_Empire", "History"),
+    ("Industrial_Revolution", "History"),
+    ("Renaissance", "History"),
+    ("Silk_Road", "History"),
+    ("Printing_press", "History"),
+    ("World_War_II", "History"),
+    ("Cold_War", "History"),
+    ("Inflation", "Economics"),
+    ("Supply_and_demand", "Economics"),
+    ("Game_theory", "Economics"),
+    ("Central_bank", "Economics"),
+    # Earth & Space
+    ("Climate_change", "Earth & Space"),
+    ("Plate_tectonics", "Earth & Space"),
+    ("Black_hole", "Earth & Space"),
+    ("Exoplanet", "Earth & Space"),
+    ("Solar_System", "Earth & Space"),
+    ("Water_cycle", "Earth & Space"),
 ]
+
+articles = []
+headers = {"User-Agent": "OfflineResearchHub/1.0 (https://github.com/andryaoe/research-hub)"}
+
+print(f"Fetching {len(TOPICS)} real Wikipedia articles...")
+for slug, category in TOPICS:
+    url = f"https://en.wikipedia.org/api/rest_v1/page/summary/{urllib.parse.quote(slug)}"
+    try:
+        req = urllib.request.Request(url, headers=headers)
+        with urllib.request.urlopen(req, timeout=10) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+            extract = data.get("extract", "").strip()
+            title = data.get("title", slug.replace("_", " "))
+            if extract:
+                articles.append({
+                    "id": slug.lower(),
+                    "title": title,
+                    "source": "Wikipedia (Offline Pack)",
+                    "category": category,
+                    "content": extract,
+                })
+                print(f"  + {title}")
+    except Exception as e:
+        print(f"  ! Skipped {slug}: {e}")
 
 db_path = Path("data/knowledge.db")
 if db_path.exists():
@@ -101,7 +96,6 @@ if db_path.exists():
 
 conn = sqlite3.connect(db_path)
 cur = conn.cursor()
-
 cur.execute(
     """
     CREATE VIRTUAL TABLE articles_fts USING fts5(
@@ -114,30 +108,13 @@ cur.execute(
     );
     """
 )
-
-for art in ARTICLES:
+for art in articles:
     cur.execute(
         "INSERT INTO articles_fts (id, title, source, category, content) VALUES (?, ?, ?, ?, ?)",
         (art["id"], art["title"], art["source"], art["category"], art["content"]),
     )
-
 conn.commit()
-
-# Test real BM25 query
-test_rows = cur.execute(
-    """
-    SELECT title, source, round(bm25(articles_fts), 3) as score
-    FROM articles_fts
-    WHERE articles_fts MATCH 'bronze OR drought'
-    ORDER BY score
-    LIMIT 3
-    """
-).fetchall()
-
 conn.close()
 
-# Also export JSON pack for web/PWA fallback
-Path("public/corpus.json").write_text(json.dumps(ARTICLES, indent=2), encoding="utf-8")
-
-print(f"Built {db_path} ({db_path.stat().st_size} bytes) with {len(ARTICLES)} FTS5 articles.")
-print("BM25 test query ('bronze OR drought'):", test_rows)
+Path("public/corpus.json").write_text(json.dumps(articles, indent=2), encoding="utf-8")
+print(f"\nDone! Saved {len(articles)} real articles to data/knowledge.db and public/corpus.json.")

@@ -1,51 +1,380 @@
 [
   {
-    "id": "late-bronze-age-collapse",
-    "title": "Late Bronze Age Collapse",
-    "source": "Wikipedia Vital Articles",
-    "category": "History",
-    "content": "The Late Bronze Age collapse (~1200-1150 BCE) was a rapid systemic breakdown of Mediterranean and Near Eastern civilizations including Mycenaean Greece, the Hittite Empire, and Ugarit. Pollen and paleoclimate records indicate a prolonged multi-century megadrought across the Eastern Mediterranean, which triggered famine, disrupted tin and copper trade routes required for bronze, and coincided with Sea Peoples migrations and internal palace rebellions."
+    "id": "artificial_intelligence",
+    "title": "Artificial intelligence",
+    "source": "Wikipedia (Offline Pack)",
+    "category": "AI & Tech",
+    "content": "Artificial intelligence (AI) is the capability of computational systems to perform tasks typically associated with human intelligence, such as learning, reasoning, problem-solving, perception, and decision-making. It is also a field of research spanning computer science, engineering, and mathematics that develops and studies methods and software enabling machines to perceive their environment and use learning and intelligence to take actions that maximize their chances of achieving defined goals."
   },
   {
-    "id": "photosynthesis-vs-respiration",
-    "title": "Photosynthesis vs. Cellular Respiration",
-    "source": "OpenStax Biology 2e",
-    "category": "Biology",
-    "content": "Photosynthesis converts solar energy, carbon dioxide, and water into glucose and oxygen inside chloroplasts (an endergonic, anabolic process). Cellular respiration breaks down glucose and oxygen inside mitochondria to produce ATP, carbon dioxide, and water (an exergonic, catabolic process), yielding roughly 30 to 32 ATP molecules per glucose molecule via glycolysis, the Krebs cycle, and oxidative phosphorylation."
+    "id": "machine_learning",
+    "title": "Machine learning",
+    "source": "Wikipedia (Offline Pack)",
+    "category": "AI & Tech",
+    "content": "Machine learning (ML) is a process in the field of artificial intelligence where a computer system uses statistical algorithms, often neural networks, to encode underlying patterns from data and becomes able to generalize to unseen data, thus able to perform tasks without explicit programming or instructions."
   },
   {
-    "id": "byzantine-fault-tolerance",
-    "title": "Byzantine Fault Tolerance (BFT)",
-    "source": "arXiv CS.DC / Lamport 1982",
-    "category": "Computer Science",
-    "content": "Byzantine Fault Tolerance is the ability of a distributed system to reach consensus even when some nodes fail or send conflicting malicious messages. In an asynchronous or unauthenticated model, tolerating f Byzantine nodes requires at least 3f + 1 total nodes so honest nodes maintain a strict quorum."
+    "id": "mixture_of_experts",
+    "title": "Mixture of experts",
+    "source": "Wikipedia (Offline Pack)",
+    "category": "AI & Tech",
+    "content": "Mixture of experts (MoE) is a machine learning technique where multiple expert networks (learners) are used to divide a problem space into homogeneous regions. MoE represents a form of ensemble learning. They were also called committee machines."
   },
   {
-    "id": "mixture-of-experts-moe",
-    "title": "Mixture of Experts (MoE) for Edge Devices",
-    "source": "AI Systems Reference",
-    "category": "AI Architecture",
-    "content": "Mixture of Experts (MoE) replaces dense feed-forward layers with multiple specialized expert sub-networks and a learned gating router. Per token, only a sparse subset of experts (e.g., 1B-3B active parameters out of 35B-100B total) is activated, allowing high factual capacity while keeping per-token compute low when inactive weights are streamed from flash storage."
+    "id": "large_language_model",
+    "title": "Large language model",
+    "source": "Wikipedia (Offline Pack)",
+    "category": "AI & Tech",
+    "content": "A large language model (LLM) is a machine learning model trained on a vast amount of text for natural language processing tasks, especially language generation. LLMs can typically generate, summarize, translate, and analyze text in many contexts. They are the basis for many modern chatbots such as ChatGPT, Claude and Gemini. Some LLMs like Qwen and DeepSeek are open-weight, meaning that they are publicly available for download."
   },
   {
-    "id": "fall-of-western-rome",
-    "title": "Fall of the Western Roman Empire",
-    "source": "Wikipedia Vital Articles",
-    "category": "History",
-    "content": "The Western Roman Empire collapsed in 476 CE under compounding pressures: currency debasement and severe inflation, heavy taxation, civil wars over succession, administrative split between East and West, reliance on federated mercenary armies, and sustained Germanic migrations."
+    "id": "transformer_(deep_learning_architecture)",
+    "title": "Transformer (deep learning)",
+    "source": "Wikipedia (Offline Pack)",
+    "category": "AI & Tech",
+    "content": "In deep learning, the transformer is a family of artificial neural network architectures based on the multi-head attention mechanism, in which input data such as text, images, or audio is converted to a sequence of numerical representations called tokens, and each token is converted into a vector through an embedding layer. At each layer, each token is then contextualized within the scope of the context window with other (unmasked) tokens via a parallel multi-head attention mechanism, allowing the signal for key tokens to be amplified and less important tokens to be diminished. Because self-attention is permutation-equivariant, transformers typically add static or learned positional encodings to capture token order. Causal masking also provides an implicit positional signal."
   },
   {
-    "id": "hypothermia-first-aid",
-    "title": "First Aid for Hypothermia",
-    "source": "Field Survival & First Aid Pack",
-    "category": "Medical",
-    "content": "Hypothermia occurs when core body temperature falls below 35 C (95 F). Immediate offline first aid: move the casualty to dry shelter, remove wet clothing, insulate from cold ground, and apply gentle rewarming to the core (chest, neck, groin). Do not rub extremities vigorously or give alcohol."
+    "id": "retrieval-augmented_generation",
+    "title": "Retrieval-augmented generation",
+    "source": "Wikipedia (Offline Pack)",
+    "category": "AI & Tech",
+    "content": "Retrieval-augmented generation (RAG) is a technique that enables large language models (LLMs) to retrieve and incorporate new information from external data sources. With RAG, LLMs first refer to a specified set of documents, then respond to user queries. These documents supplement information from the LLM's pre-existing training data. This allows LLMs to use non-public, domain-specific or updated information that is not available in the LLM's original training data. For example, this enables LLM-based chatbots to access internal company data or generate responses based on authoritative sources. The technique was first proposed in 2020 and has since become a widely adopted approach in modern AI systems."
   },
   {
-    "id": "nuclear-fusion-vs-fission",
-    "title": "Nuclear Fusion vs. Nuclear Fission",
-    "source": "OpenStax Physics",
+    "id": "quantization_(signal_processing)",
+    "title": "Quantization (signal processing)",
+    "source": "Wikipedia (Offline Pack)",
+    "category": "AI & Tech",
+    "content": "In mathematics and digital signal processing, quantization is the process of mapping input values from a large set to output values in a (countable) smaller set, often with a finite number of elements. Rounding and truncation are typical examples of quantization processes. Quantization is involved to some degree in nearly all digital signal processing, as the process of representing a signal in digital form ordinarily involves rounding. Quantization also forms the core of essentially all lossy compression algorithms."
+  },
+  {
+    "id": "bitcoin",
+    "title": "Bitcoin",
+    "source": "Wikipedia (Offline Pack)",
+    "category": "Crypto & Systems",
+    "content": "Bitcoin is the first decentralized cryptocurrency. Based on a free-market ideology, bitcoin was invented in 2008 when an unknown person published a white paper under the pseudonym of Satoshi Nakamoto. Use of bitcoin as a currency began in 2009, with the release of its open-source implementation. From 2021 to 2025, El Salvador adopted it as legal tender currency before revoking it. As bitcoin is pseudonymous, its use by criminals has attracted the attention of regulators, leading to its ban by several countries."
+  },
+  {
+    "id": "ethereum",
+    "title": "Ethereum",
+    "source": "Wikipedia (Offline Pack)",
+    "category": "Crypto & Systems",
+    "content": "Ethereum is a decentralized blockchain with smart contract functionality. Ether is the native cryptocurrency of the platform. Among cryptocurrencies, ether is second only to bitcoin in market capitalization. It is open-source software."
+  },
+  {
+    "id": "blockchain",
+    "title": "Blockchain",
+    "source": "Wikipedia (Offline Pack)",
+    "category": "Crypto & Systems",
+    "content": "A blockchain is a distributed ledger with growing lists of records (blocks) that are securely linked together via cryptographic hashes. Each block contains a cryptographic hash of the previous block, a timestamp, and transaction data. Since each block contains information about the previous block, they effectively form a chain, with each additional block linking to the ones before it. Consequently, blockchain transactions are resistant to alteration because, once recorded, the data in any given block cannot be changed retroactively without altering all subsequent blocks and obtaining network consensus to accept these changes."
+  },
+  {
+    "id": "byzantine_fault",
+    "title": "Byzantine fault",
+    "source": "Wikipedia (Offline Pack)",
+    "category": "Crypto & Systems",
+    "content": "A Byzantine fault is a condition of a system, particularly a distributed computing system, where a fault occurs such that different symptoms are presented to different observers, including imperfect information on whether a system component has failed. The term takes its name from an allegory, the \"Byzantine generals problem\", developed to describe a situation in which, to avoid catastrophic failure of a system, the system's actors must agree on a strategy, but some of these actors are unreliable in a way which causes other (good) actors to disagree on the strategy and they may be unaware of the disagreement."
+  },
+  {
+    "id": "zero-knowledge_proof",
+    "title": "Zero-knowledge proof",
+    "source": "Wikipedia (Offline Pack)",
+    "category": "Crypto & Systems",
+    "content": "In cryptography, a zero-knowledge proof is a protocol in which one party can convince another party that some given statement is true, without conveying to the verifier any information beyond the mere fact of that statement's truth. The intuition behind the nontriviality of zero-knowledge proofs is that it is trivial to prove possession of the relevant information simply by revealing it; the hard part is to prove this possession without revealing this information."
+  },
+  {
+    "id": "cryptography",
+    "title": "Cryptography",
+    "source": "Wikipedia (Offline Pack)",
+    "category": "Crypto & Systems",
+    "content": "Cryptography, or cryptology, is the practice and study of techniques for secure communication in the presence of adversarial behavior. More generally, cryptography is about constructing and analyzing protocols that prevent third parties or the public from reading private messages. Modern cryptography exists at the intersection of the disciplines of mathematics, computer science, information security, electrical engineering, digital signal processing, physics, and others. Core concepts related to information security are also central to cryptography. Practical applications of cryptography include electronic commerce, chip-based payment cards, digital currencies, computer passwords, email encryption, secure messaging and military communications."
+  },
+  {
+    "id": "distributed_computing",
+    "title": "Distributed computing",
+    "source": "Wikipedia (Offline Pack)",
+    "category": "Crypto & Systems",
+    "content": "Distributed computing is a field of computer science that studies distributed systems, defined as computer systems whose inter-communicating components are located on different networked computers."
+  },
+  {
+    "id": "sqlite",
+    "title": "SQLite",
+    "source": "Wikipedia (Offline Pack)",
+    "category": "AI & Tech",
+    "content": "SQLite is a free and open-source relational database engine written in the C programming language. It is not a standalone application; rather, it is a library that software developers embed in their applications. As such, it belongs to the family of embedded databases. According to its developers, SQLite is the most widely deployed database engine, as it is used by several of the top web browsers, operating systems, mobile phones, and other embedded systems."
+  },
+  {
+    "id": "linux",
+    "title": "Linux",
+    "source": "Wikipedia (Offline Pack)",
+    "category": "AI & Tech",
+    "content": "Linux is a family of free and open-source software Unix-like operating systems based on the Linux kernel, which was first released on 17 September 1991 by Linus Torvalds. Some members of the family are typically packaged as a distribution, which includes the kernel alongside supporting system software and libraries developed by third parties\u2014such as GNU, Red Hat, and X.Org\u2014to create a complete operating system; however, not all Linux-based operating systems are considered distros, with Android being an example. Linux was originally designed as a clone of Unix and is distributed under the copyleft GPL license."
+  },
+  {
+    "id": "quantum_computing",
+    "title": "Quantum computing",
+    "source": "Wikipedia (Offline Pack)",
     "category": "Physics",
-    "content": "Nuclear fission splits heavy nuclei such as Uranium-235 into lighter fragments, releasing energy and long-lived radioactive waste. Nuclear fusion combines light nuclei like deuterium and tritium at extreme temperatures (>100 million K) into helium, yielding higher energy density per kilogram with minimal long-lived waste."
+    "content": "A quantum computer is a computer that represents and processes information using quantum states. Quantum computations exploit phenomena such as superposition, interference, and entanglement. Quantum computers have the potential to complete some calculations exponentially faster than classical computers. For example, a large-scale quantum computer could break widely used encryption schemes and aid physicists in performing physical simulations. However, current hardware implementations of quantum computation are largely experimental and suitable for only certain specialized tasks."
+  },
+  {
+    "id": "quantum_mechanics",
+    "title": "Quantum mechanics",
+    "source": "Wikipedia (Offline Pack)",
+    "category": "Physics",
+    "content": "Quantum mechanics, also known as quantum physics, is the fundamental physical theory that describes the behavior of matter and of light; the behaviors it models typically occur at and below the scale of atoms, and have often been described as counterintuitive. Its concepts and methods have been applied across many disciplines, including quantum chemistry, quantum biology, quantum field theory, quantum technology, and quantum information science."
+  },
+  {
+    "id": "general_relativity",
+    "title": "General relativity",
+    "source": "Wikipedia (Offline Pack)",
+    "category": "Physics",
+    "content": "General relativity, also known as the general theory of relativity, and as Einstein's theory of gravity, is the geometric theory of gravitation published by Albert Einstein in May 1916 and is the accepted description of the gravitation of macroscopic objects in modern physics. General relativity generalizes special relativity and refines Isaac Newton's law of universal gravitation, providing a unified description of gravity as a geometric property of space and time, or four-dimensional spacetime. In particular, the curvature of spacetime is directly related to the energy, momentum, and stress of whatever is present, including matter and radiation. The relation is specified by the Einstein field equations, a system of second-order partial differential equations. John Archibald Wheeler summarized it: \"Space-time tells matter how to move; matter tells space-time how to curve.\""
+  },
+  {
+    "id": "nuclear_fusion",
+    "title": "Nuclear fusion",
+    "source": "Wikipedia (Offline Pack)",
+    "category": "Physics",
+    "content": "Nuclear fusion is a reaction in which two or more atomic nuclei combine to form a larger nucleus. The difference in mass between the reactants and products is manifested as either the release or the absorption of energy. This difference in mass arises as a result of the difference in nuclear binding energy between the atomic nuclei before and after the fusion reaction. Active stellar cores are powered by fusion. Nucleosynthesis via fusion, in the Big Bang and in stars, creates all elements lighter than nickel."
+  },
+  {
+    "id": "nuclear_fission",
+    "title": "Nuclear fission",
+    "source": "Wikipedia (Offline Pack)",
+    "category": "Physics",
+    "content": "Nuclear fission is a reaction in which the nucleus of an atom splits into two or more smaller nuclei. The fission process often produces neutrons and gamma rays, and releases a very large amount of energy even by the energetic standards of radioactive decay. The free energy released by the fission of one uranium-235 atom is about 100 million times the energy released by burning one carbon atom in air to produce CO2."
+  },
+  {
+    "id": "thermodynamics",
+    "title": "Thermodynamics",
+    "source": "Wikipedia (Offline Pack)",
+    "category": "Physics",
+    "content": "Thermodynamics is a branch of physics that deals with heat, work, and temperature, and their relation to energy, entropy, and the physical properties of matter and radiation. The behavior of these quantities is governed by the four laws of thermodynamics, which convey a quantitative description using measurable macroscopic physical quantities but may be explained in terms of microscopic constituents by statistical mechanics. Thermodynamics applies to various topics in science and engineering, especially physical chemistry, biochemistry, chemical engineering, and mechanical engineering, as well as other complex fields such as meteorology."
+  },
+  {
+    "id": "electromagnetism",
+    "title": "Electromagnetism",
+    "source": "Wikipedia (Offline Pack)",
+    "category": "Physics",
+    "content": "In physics, electromagnetism is an interaction that occurs between particles with electric charge via electromagnetic fields. The electromagnetic force is one of the four fundamental forces of nature. It is the dominant force in the interactions of atoms and molecules. Electromagnetism describes and relates the three distinct but closely intertwined phenomena of electricity, magnetism, and optics. In the study of electromagnetism these phenomena are described by the 3 sub-disciplines: electrostatics, magnetostatics, and electrodynamics."
+  },
+  {
+    "id": "semiconductor",
+    "title": "Semiconductor",
+    "source": "Wikipedia (Offline Pack)",
+    "category": "Physics",
+    "content": "A semiconductor is a material with electrical conductivity between that of a conductor and an insulator. Its conductivity can be modified by adding impurities (\"doping\") to its crystal structure. When two regions with different doping levels are present in the same crystal, they form a semiconductor junction. The term \"semiconductors\" is sometimes used to refer to semiconductor devices such as microchips and computer processors, which work using the physical properties of semiconductors."
+  },
+  {
+    "id": "solar_energy",
+    "title": "Solar energy",
+    "source": "Wikipedia (Offline Pack)",
+    "category": "Physics",
+    "content": "Solar energy is the radiant energy from the Sun's light and heat, which can be harnessed using a range of technologies such as solar electricity, solar thermal energy and solar architecture. It is an essential source of renewable energy, and its technologies are broadly characterized as either passive solar or active solar depending on how they capture and distribute solar energy or convert it into solar power. Active solar techniques include the use of photovoltaic systems, concentrated solar power, and solar water heating to harness the energy. Passive solar techniques include designing a building for better daylighting, selecting materials with favorable thermal mass or light-dispersing properties, and organizing spaces that naturally circulate air."
+  },
+  {
+    "id": "photosynthesis",
+    "title": "Photosynthesis",
+    "source": "Wikipedia (Offline Pack)",
+    "category": "Biology & Med",
+    "content": "Photosynthesis is a system of biological processes by which photopigment-bearing autotrophic organisms, such as most plants, algae and cyanobacteria, convert light energy\u2014typically from sunlight\u2014into the chemical energy necessary to fuel their metabolism. The term photosynthesis usually refers to oxygenic photosynthesis, a process that releases oxygen as a byproduct of water splitting. Photosynthetic organisms store the converted chemical energy within the bonds of intracellular organic compounds, typically carbohydrates like sugars, starches, phytoglycogen and cellulose. When needing to use this stored energy, an organism's cells then metabolize the organic compounds through cellular respiration. Photosynthesis plays a critical role in producing and maintaining the oxygen content of the Earth's atmosphere, and it supplies most of the biological energy necessary for complex life on Earth."
+  },
+  {
+    "id": "cellular_respiration",
+    "title": "Cellular respiration",
+    "source": "Wikipedia (Offline Pack)",
+    "category": "Biology & Med",
+    "content": "Cellular respiration is the process of oxidizing biological fuels using an inorganic electron acceptor, such as oxygen, to drive production of adenosine triphosphate (ATP), which stores chemical energy in a biologically accessible form. Cellular respiration may be described as a set of metabolic reactions and processes that take place in the cells to transfer chemical energy from nutrients to ATP, with the flow of electrons to an electron acceptor, and then release waste products."
+  },
+  {
+    "id": "dna",
+    "title": "DNA",
+    "source": "Wikipedia (Offline Pack)",
+    "category": "Biology & Med",
+    "content": "Deoxyribonucleic acid is a polymer composed of two polynucleotide chains that coil around each other in a double helical structure. DNA carries genetic instructions for the development, functioning, growth and reproduction of all known organisms and many viruses. DNA and ribonucleic acid (RNA) are the two nucleic acids found in all life."
+  },
+  {
+    "id": "crispr",
+    "title": "CRISPR",
+    "source": "Wikipedia (Offline Pack)",
+    "category": "Biology & Med",
+    "content": "CRISPR is a family of DNA sequences found in the genomes of prokaryotic organisms. Each sequence within an individual prokaryotic CRISPR is derived from a DNA fragment of a bacteriophage that had previously infected the prokaryote or one of its ancestors. These sequences are used to detect and destroy DNA from similar bacteriophages during subsequent infections. Hence these sequences play a key role in the antiviral defense system of prokaryotes and provide a form of heritable, acquired immunity. CRISPR is found in approximately 50% of sequenced bacterial genomes and nearly 90% of sequenced archaea."
+  },
+  {
+    "id": "immune_system",
+    "title": "Immune system",
+    "source": "Wikipedia (Offline Pack)",
+    "category": "Biology & Med",
+    "content": "The immune system is a network of biological systems that protects an organism from diseases. It detects and responds to a wide variety of pathogens, such as viruses, bacteria, and parasites, as well as cancer cells and foreign objects, such as wood splinters\u2014distinguishing them from the organism's own healthy tissue. Many species have two major subsystems of the immune system. The innate immune system provides a preconfigured response to broad groups of situations and stimuli. The adaptive immune system provides a tailored response to each stimulus by learning to recognize molecules it has previously encountered. Both use specialised molecules and cells to perform their functions."
+  },
+  {
+    "id": "vaccine",
+    "title": "Vaccine",
+    "source": "Wikipedia (Offline Pack)",
+    "category": "Biology & Med",
+    "content": "A vaccine is a biological preparation that provides active acquired immunity to a particular infectious or malignant disease. The safety and effectiveness of vaccines has been widely studied and verified. A vaccine typically contains an agent that resembles a disease-causing microorganism and is often made from weakened or killed forms of the microbe, its toxins, or one of its surface proteins. The agent stimulates the immune system to recognize the agent as a threat, destroy it, and recognize further and destroy any of the microorganisms associated with that agent that it may encounter in the future."
+  },
+  {
+    "id": "antibiotic",
+    "title": "Antibiotic",
+    "source": "Wikipedia (Offline Pack)",
+    "category": "Biology & Med",
+    "content": "An antibiotic is a type of antimicrobial substance which is active against bacteria. It is the most important type of antibacterial agent for fighting bacterial infections, and antibiotic medications are widely used in the treatment and prevention of such infections. They may either kill or inhibit the growth of bacteria. A limited number of antibiotics also possess antiprotozoal activity, but antibiotics are not effective against viruses or fungi."
+  },
+  {
+    "id": "hypothermia",
+    "title": "Hypothermia",
+    "source": "Wikipedia (Offline Pack)",
+    "category": "Biology & Med",
+    "content": "Hypothermia is defined as a body core temperature below 35.0\u00a0\u00b0C (95.0\u00a0\u00b0F) in humans. Symptoms depend on the temperature. In mild hypothermia, there is shivering and mental confusion. In moderate hypothermia, shivering stops and confusion increases. In severe hypothermia, there may be hallucinations and paradoxical undressing, the victim's self-removal of their own clothing, as well as an increased risk of the heart's stopping."
+  },
+  {
+    "id": "dehydration",
+    "title": "Dehydration",
+    "source": "Wikipedia (Offline Pack)",
+    "category": "Biology & Med",
+    "content": "In physiology, dehydration is a lack of total body water that disrupts metabolic processes. It occurs when free water loss exceeds intake, often resulting from excessive sweating, health conditions, or inadequate consumption of water. Mild dehydration can also be caused by immersion diuresis, which may increase risk of decompression sickness in divers."
+  },
+  {
+    "id": "cardiopulmonary_resuscitation",
+    "title": "Cardiopulmonary resuscitation",
+    "source": "Wikipedia (Offline Pack)",
+    "category": "Biology & Med",
+    "content": "Cardiopulmonary resuscitation (CPR) is an emergency procedure used during cardiac or respiratory arrest that involves chest compressions, often combined with artificial ventilation, to preserve brain function and maintain circulation until spontaneous breathing and heartbeat can be restored. It is recommended for those who are unresponsive with no breathing or abnormal breathing, for example, agonal respirations."
+  },
+  {
+    "id": "first_aid",
+    "title": "First aid",
+    "source": "Wikipedia (Offline Pack)",
+    "category": "Biology & Med",
+    "content": "First aid is the first and immediate assistance given to any person with a medical emergency, with care provided to preserve life, prevent the condition from worsening, or to promote recovery until medical services arrive. First aid is generally performed by someone with basic medical or first response training. Mental health first aid is an extension of the concept of first aid to cover mental health, while psychological first aid is used as early treatment of people who are at risk for developing PTSD. Conflict first aid, focused on preservation and recovery of an individual's social or relationship well-being, is being piloted in Canada."
+  },
+  {
+    "id": "late_bronze_age_collapse",
+    "title": "Late Bronze Age collapse",
+    "source": "Wikipedia (Offline Pack)",
+    "category": "History",
+    "content": "The Late Bronze Age collapse was a period of societal collapse in the Mediterranean basin during the late 13th to early 12th century\u00a0BC. It is thought to have affected much of the Eastern Mediterranean and Near East, in particular Egypt, Anatolia, the Aegean region, eastern Libya, and the Balkans. The collapse was sudden, violent, and culturally disruptive for many Bronze Age civilizations, creating a sharp material decline for the region's previously existing powers."
+  },
+  {
+    "id": "fall_of_the_western_roman_empire",
+    "title": "Fall of the Western Roman Empire",
+    "source": "Wikipedia (Offline Pack)",
+    "category": "History",
+    "content": "The fall of the Western Roman Empire, also called the fall of the Roman Empire or the fall of Rome, was the loss of central political control in the Western Roman Empire, a process in which the Empire failed to enforce its rule, and its vast territory was divided among several successor polities. The Roman Empire lost the strengths that had allowed it to exercise effective control over its Western provinces; modern historians posit factors including the effectiveness and numbers of the army, the health and numbers of the Roman population, the strength of the economy, the competence of the emperors, the internal struggles for power, the religious changes of the period, and the efficiency of the civil administration. Increasing pressure from invading peoples outside Roman culture also contributed greatly to the collapse. Climatic changes and both endemic and epidemic diseases drove many of these immediate factors. The reasons for the collapse are major subjects of the historiography of the ancient world and they inform much modern discourse on state failure."
+  },
+  {
+    "id": "industrial_revolution",
+    "title": "Industrial Revolution",
+    "source": "Wikipedia (Offline Pack)",
+    "category": "History",
+    "content": "The Industrial Revolution, sometimes called the First Industrial Revolution in contrast to the subsequent Second Industrial Revolution, was a transitional period of the global economy toward more widespread, efficient and stable manufacturing processes, succeeding the Second Agricultural Revolution. Beginning in Great Britain around 1760, the Industrial Revolution had spread to continental Europe and the United States by about 1840."
+  },
+  {
+    "id": "renaissance",
+    "title": "Renaissance",
+    "source": "Wikipedia (Offline Pack)",
+    "category": "History",
+    "content": "The Renaissance was a European period of history and cultural movement taking place at the end of the Middle Ages and the beginning of the early modern era. It is variously defined as covering the 15th and 16th centuries or, more broadly, as lasting from the 16th century to the 17th century. It was characterized by the European rediscovery and revival of the literary, philosophical, and artistic achievements of classical antiquity, which also inspired new such achievements. Associated with great change in art, architecture, politics, literature, exploration and technology, the Renaissance was first centered in the Republic of Florence, then spread to the rest of Italy and later throughout Europe."
+  },
+  {
+    "id": "silk_road",
+    "title": "Silk Road",
+    "source": "Wikipedia (Offline Pack)",
+    "category": "History",
+    "content": "The Silk Road was a network of Asian trade routes active from the second century\u00a0BCE until the mid-15th century. Spanning over 6,400\u00a0km (4,000\u00a0mi) on land, it played a central role in facilitating economic, cultural, political, and religious interactions between the Eastern and Western worlds. The name \"Silk Road\" was coined in the late 19th century, but some 20th- and 21st-century historians instead prefer the term Silk Routes, on the grounds that it more accurately describes the intricate web of land and sea routes connecting Central, East, South, Southeast, and West Asia as well as East Africa and Southern Europe."
+  },
+  {
+    "id": "printing_press",
+    "title": "Printing press",
+    "source": "Wikipedia (Offline Pack)",
+    "category": "History",
+    "content": "A printing press is a machine that applies pressure to transfer ink onto a surface made of paper, cloth, or a similar material. Its workers are known as printing press operators. It marked a significant improvement on earlier methods, in which the paper was rubbed by hand to transfer applied ink to the printing surface."
+  },
+  {
+    "id": "world_war_ii",
+    "title": "World War II",
+    "source": "Wikipedia (Offline Pack)",
+    "category": "History",
+    "content": "World War II, or the Second World War, was a global conflict between two coalitions: the Allies and the Axis powers. Nearly all of the world's countries were involved, with many engaging in total war on an unprecedented scale. World War II was the deadliest conflict in history, causing the deaths of 60 to 75\u00a0million people, a majority of whom were civilians. Millions died as a result of massacres, starvation, disease and genocides. After the Allied victory, Germany, Austria, and Japan were occupied, and German and Japanese leaders were tried for war crimes."
+  },
+  {
+    "id": "cold_war",
+    "title": "Cold War",
+    "source": "Wikipedia (Offline Pack)",
+    "category": "History",
+    "content": "The Cold War was a period of international geopolitical rivalry between the United States and the Soviet Union and their respective allies, the capitalist Western Bloc and communist Eastern Bloc. It began in the aftermath of the Second World War and ended with the dissolution of the Soviet Union in 1991. The term cold war is used because there was no direct fighting between the two superpowers, though each supported opposing sides in regional conflicts known as proxy wars. In addition to the struggle for ideological and economic influence and an arms race in both conventional and nuclear weapons, the Cold War was expressed through technological rivalries such as the Space Race, espionage, propaganda campaigns, embargoes and sports diplomacy."
+  },
+  {
+    "id": "inflation",
+    "title": "Inflation",
+    "source": "Wikipedia (Offline Pack)",
+    "category": "Economics",
+    "content": "In economics, inflation is an increase in the average price of goods and services in terms of money, though it originally referred to the increase of the money supply that can cause such a universal shift. This increase is measured using a price index, typically a consumer price index (CPI). When the general price level rises, each unit of currency buys fewer goods and services; consequently, inflation corresponds to a reduction in the purchasing power of money. The opposite of inflation is deflation, a decrease in the general price level of goods and services. The common measure of inflation is the inflation rate, the annualized percentage change in a general price index."
+  },
+  {
+    "id": "supply_and_demand",
+    "title": "Supply and demand",
+    "source": "Wikipedia (Offline Pack)",
+    "category": "Economics",
+    "content": "In microeconomics, supply and demand is an economic model of price determination in a market. It postulates that, holding all else equal, the unit price for a particular good or other traded item in a perfectly competitive market, will vary until it settles at the market-clearing price, where the quantity demanded equals the quantity supplied such that an economic equilibrium is achieved for price and quantity transacted. The concept of supply and demand forms the theoretical basis of modern economics."
+  },
+  {
+    "id": "game_theory",
+    "title": "Game theory",
+    "source": "Wikipedia (Offline Pack)",
+    "category": "Economics",
+    "content": "Game theory is the field of economics that models strategic interactions between rational agents as \"games\" between \"players\". It is a scientific method of describing, predicting, evaluating, and selecting choices, often with the view of maximizing utility outcomes for one or more players."
+  },
+  {
+    "id": "central_bank",
+    "title": "Central bank",
+    "source": "Wikipedia (Offline Pack)",
+    "category": "Economics",
+    "content": "A central bank, reserve bank, national bank, state bank, or monetary authority is a financial institution that manages the monetary policy of a country or monetary union. In contrast to a commercial bank, a central bank possesses a monopoly on increasing the monetary base. Many central banks also have supervisory or regulatory powers to ensure the stability of commercial banks in their jurisdiction, to prevent bank runs, and, in some cases, to enforce policies on financial consumer protection, and against bank fraud, money laundering, or terrorism financing. Central banks play a crucial role in macroeconomic forecasting, which is essential for guiding monetary policy decisions, especially during times of economic turbulence."
+  },
+  {
+    "id": "climate_change",
+    "title": "Climate change",
+    "source": "Wikipedia (Offline Pack)",
+    "category": "Earth & Space",
+    "content": "Present-day climate change includes both global warming\u2014the ongoing increase in global average temperature\u2014and its wider effects on Earth's climate system. In a broader sense, climate change also includes previous long-term changes to Earth's climate. The modern-day rise in global temperatures is driven by human activities, especially fossil fuel burning since the Industrial Revolution. Fossil fuel use, deforestation, and some modern agricultural and industrial practices release greenhouse gases. These gases absorb some of the heat that the Earth radiates after it warms from sunlight, warming the lower atmosphere. Earth's atmosphere now has roughly 50% more carbon dioxide, the main gas driving global warming, than it did at the end of the pre-industrial era, reaching levels not seen for millions of years."
+  },
+  {
+    "id": "plate_tectonics",
+    "title": "Plate tectonics",
+    "source": "Wikipedia (Offline Pack)",
+    "category": "Earth & Space",
+    "content": "Plate tectonics is the scientific theory that Earth's lithosphere comprises a number of large tectonic plates, which have been slowly moving since 3\u20134 billion years ago. The model builds on the concept of continental drift, an idea developed during the first decades of the 20th century. Plate tectonics came to be accepted by geoscientists after seafloor spreading was validated in the mid- to late 1960s. The processes that result in plates and shape Earth's crust are called tectonics."
+  },
+  {
+    "id": "black_hole",
+    "title": "Black hole",
+    "source": "Wikipedia (Offline Pack)",
+    "category": "Earth & Space",
+    "content": "A black hole is an astronomical body so compact that its gravity prevents anything, including light, from escaping. Albert Einstein's theory of general relativity, which describes gravitation as the curvature of spacetime, predicts that any sufficiently compact mass will form a black hole. The boundary of no escape is called the event horizon. In general relativity, crossing a black hole's event horizon traps an object inside but produces no locally detectable change. General relativity also predicts that every black hole should have a central singularity, where the curvature of spacetime is infinite."
+  },
+  {
+    "id": "exoplanet",
+    "title": "Exoplanet",
+    "source": "Wikipedia (Offline Pack)",
+    "category": "Earth & Space",
+    "content": "An exoplanet or extrasolar planet is a planet outside the Solar System. The first confirmed detection of an exoplanet was in 1992 around a pulsar, and the first detection around a main-sequence star was in 1995. A different planet, first detected in 1988, was confirmed in 2003. In 2016, it was recognized that the first possible evidence of an exoplanet had been noted in 1917, a precovery. As of 11 December 2026, there are 6,477 confirmed exoplanets in 4,860 planetary systems, with 1,075 systems having more than one planet."
+  },
+  {
+    "id": "solar_system",
+    "title": "Solar System",
+    "source": "Wikipedia (Offline Pack)",
+    "category": "Earth & Space",
+    "content": "The Solar System is the gravitationally bound system of the Sun and the masses that orbit it, most prominently its eight planets, of which Earth is one. The Solar System is an isolated single-star planetary system within the Milky Way Galaxy. The system formed about 4.6\u00a0billion years ago when a dense region of a molecular cloud collapsed, creating the Sun and a protoplanetary disc from which the orbiting bodies assembled. Since 1961 the Solar System has been explored by interplanetary spaceflight, reaching the Outer Solar System by 1973 and exiting the heliosphere by 2012."
+  },
+  {
+    "id": "water_cycle",
+    "title": "Water cycle",
+    "source": "Wikipedia (Offline Pack)",
+    "category": "Earth & Space",
+    "content": "The water cycle is a biogeochemical cycle that involves the continuous change in form of water on, above and below the surface of the Earth across different reservoirs. The mass of water on Earth remains fairly constant over time. However, the partitioning of the water into the major reservoirs of ice, fresh water, salt water and atmospheric water is variable and depends on climatic variables. The water moves from one reservoir to another, such as from river to ocean, or from the ocean to the atmosphere due to a variety of physical and chemical processes. The processes that drive these movements, or fluxes, are evaporation, transpiration, condensation, precipitation, sublimation, infiltration, surface runoff, and subsurface flow. In doing so, the water goes through different phases: liquid, solid (ice) and vapor. The ocean plays a key role in the water cycle as it is the source of 86% of global evaporation."
   }
 ]
