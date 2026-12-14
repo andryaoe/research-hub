@@ -3,8 +3,12 @@ name: iOS & Swift Core CI
 on:
   push:
     branches: [ main ]
+    tags: [ "v*" ]
   pull_request:
     branches: [ main ]
+
+permissions:
+  contents: write
 
 jobs:
   build-ios-ipa:
@@ -47,3 +51,11 @@ jobs:
         with:
           name: OfflineResearch-iOS-IPA
           path: ios/OfflineResearch-unsigned.ipa
+
+      - name: Publish GitHub Release (on Tag)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            ios/OfflineResearch-unsigned.ipa
+            data/knowledge.db
