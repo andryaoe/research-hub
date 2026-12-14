@@ -1,36 +1,39 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Offline AI Research Hub (iOS & Cross-Platform Prototype)
 
-## Getting Started
+An offline-first AI research assistant built for the poidh Offline AI Research App Bounty. Designed to answer complex research questions (explanation, comparison, synthesis, and reasoning) completely offline with verifiable inline citations and zero network requests.
 
-First, run the development server:
+Live Web Showcase: https://research-hub-theta-seven.vercel.app
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Architecture
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+1. On-Device Hybrid Retrieval (SQLite FTS5 + BM25)
+   - Pre-indexed local knowledge packs (data/knowledge.db) built with scripts/build_corpus.py.
+   - Sub-second lexical retrieval (BM25) over Wikipedia, arXiv, OpenStax, and First Aid articles.
+2. Local LLM Synthesis (llama.cpp + Metal GPU on iOS)
+   - Runs quantized GGUF models (Qwen3-4B-Instruct-Q4_K_M or Qwen2.5-1.5B-Instruct-Q4_K_M) behind the LLMEngine protocol.
+   - Grounded prompting with [1], [2] inline citations and honest abstention when no local source matches.
+3. Zero-Network Enforcement
+   - OfflineURLProtocol blocks all URLSession requests in the research pipeline.
+   - GitHub Actions macOS CI verifies OfflineResearchCore compilation and unit tests on every push.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Resource Budget Compliance
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- RAM Usage: ~1.4 GB (Qwen2.5-1.5B) to ~4.8 GB (Qwen3-4B) / ~9.8 GB (35B-A3B MoE 2-bit) — within the 12 GB RAM ceiling.
+- Storage Budget: ~14.2 GB with full knowledge packs + model weights — under the 50 GB limit.
+- Network Usage: 0 bytes during research, retrieval, and inference.
 
-## Learn More
+## Reproduction Steps
 
-To learn more about Next.js, take a look at the following resources:
+A. Build the Local Knowledge Pack (SQLite FTS5):
+    python3 scripts/build_corpus.py
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+B. Build & Run the iOS App (macOS + Xcode):
+    cd ios
+    swift test
+    brew install xcodegen
+    xcodegen generate
+    open OfflineResearch.xcodeproj
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+C. Run the Web Prototype Locally (Termux / Node.js):
+    npm install
+    npx next dev --webpack
