@@ -1,39 +1,39 @@
-# Offline AI Research Hub (iOS & Cross-Platform Prototype)
+# Offline AI Research Hub (iOS & Cross-Platform)
 
-An offline-first AI research assistant built for the poidh Offline AI Research App Bounty. Designed to answer complex research questions (explanation, comparison, synthesis, and reasoning) completely offline with verifiable inline citations and zero network requests.
+An offline-first AI research assistant built for the poidh Offline AI Research App Bounty. Designed to answer research questions (explanation, comparison, synthesis, and reasoning) completely offline with verifiable inline citations and zero network requests.
 
-Live Web Showcase: https://research-hub-theta-seven.vercel.app
+- Live Web Showcase & Interactive Prototype: https://research-hub-theta-seven.vercel.app
+- GitHub Repository: https://github.com/andryaoe/research-hub
 
-## Architecture
+## Features & Architecture
 
-1. On-Device Hybrid Retrieval (SQLite FTS5 + BM25)
-   - Pre-indexed local knowledge packs (data/knowledge.db) built with scripts/build_corpus.py.
-   - Sub-second lexical retrieval (BM25) over Wikipedia, arXiv, OpenStax, and First Aid articles.
-2. Local LLM Synthesis (llama.cpp + Metal GPU on iOS)
-   - Runs quantized GGUF models (Qwen3-4B-Instruct-Q4_K_M or Qwen2.5-1.5B-Instruct-Q4_K_M) behind the LLMEngine protocol.
-   - Grounded prompting with [1], [2] inline citations and honest abstention when no local source matches.
-3. Zero-Network Enforcement
-   - OfflineURLProtocol blocks all URLSession requests in the research pipeline.
-   - GitHub Actions macOS CI verifies OfflineResearchCore compilation and unit tests on every push.
+1. On-Device Retrieval Engine (SQLite FTS5 + BM25)
+   - Pre-indexed offline knowledge pack (data/knowledge.db) generated via scripts/build_corpus.py across 800+ Wikipedia articles (AI, Distributed Systems, Cryptography, Quantum Physics, Molecular Biology, First Aid, Macroeconomics, and History).
+   - Fast lexical BM25 ranking with source attribution and honest abstention when no local source matches.
+2. Local LLM Synthesis Interface (llama.cpp / Metal GPU on iOS)
+   - SwiftUI iOS app (ios/App/OfflineResearchApp.swift) backed by OfflineResearchCore (SQLiteFTSRetriever + LLMEngine protocol) for quantized on-device GGUF models (e.g. Qwen2.5-1.5B, Qwen3-4B, or disk-streamed MoE).
+3. Zero-Network Enforcement & CI Verification
+   - OfflineURLProtocol blocks all URLSession network calls at runtime on iOS.
+   - GitHub Actions macOS CI (.github/workflows/ios-build.yml) compiles and tests OfflineResearchCore on every push.
 
-## Resource Budget Compliance
+## Resource Budget
 
-- RAM Usage: ~1.4 GB (Qwen2.5-1.5B) to ~4.8 GB (Qwen3-4B) / ~9.8 GB (35B-A3B MoE 2-bit) — within the 12 GB RAM ceiling.
-- Storage Budget: ~14.2 GB with full knowledge packs + model weights — under the 50 GB limit.
-- Network Usage: 0 bytes during research, retrieval, and inference.
+- RAM Ceiling: ~1.4 GB to ~4.8 GB (strictly within 12 GB RAM limit)
+- Storage Budget: Well within the 50 GB limit
+- Network Usage: 0 bytes during offline search and inference
 
 ## Reproduction Steps
 
-A. Build the Local Knowledge Pack (SQLite FTS5):
+1. Build the SQLite FTS5 knowledge database & web corpus:
     python3 scripts/build_corpus.py
 
-B. Build & Run the iOS App (macOS + Xcode):
+2. Run Swift Core tests & generate Xcode project (macOS):
     cd ios
     swift test
     brew install xcodegen
     xcodegen generate
     open OfflineResearch.xcodeproj
 
-C. Run the Web Prototype Locally (Termux / Node.js):
+3. Run the Web UI locally:
     npm install
     npx next dev --webpack
