@@ -113,28 +113,39 @@ export default function ResearchHub() {
     }
 
     const t0 = performance.now();
-    const terms = q
-      .toLowerCase()
-      .replace(/[^a-z0-9\s-]/g, " ")
+    const cleaned = q.toLowerCase().replace(/[^a-z0-9\s-]/g, " ").trim();
+    const terms = cleaned
       .split(/\s+/)
-      .filter((w) => w.length >= 2 && !STOPWORDS.has(w));
+      .filter((w) => (w.length >= 2 || /^\d+$/.test(w)) && !STOPWORDS.has(w));
+
+    const escapeRx = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
     const scored = corpus
       .map((art) => {
         const titleLower = art.title.toLowerCase();
-        const catLower = art.category.toLowerCase();
         const contentLower = art.content.toLowerCase();
         let score = 0;
+        let matchedTerms = 0;
+
+        if (cleaned.length >= 4 && (titleLower.includes(cleaned) || contentLower.includes(cleaned))) {
+          score += 15;
+        }
 
         for (const t of terms) {
-          if (titleLower.includes(t)) score += 5;
-          if (catLower.includes(t)) score += 2;
-          const matches = contentLower.split(t).length - 1;
-          score += Math.min(matches, 5);
+          const rx = new RegExp("\\b" + escapeRx(t) + "\\b", "g");
+          const titleHits = (titleLower.match(rx) || []).length;
+          const contentHits = (contentLower.match(rx) || []).length;
+          if (titleHits > 0 || contentHits > 0) {
+            matchedTerms += 1;
+            score += titleHits * 6 + Math.min(contentHits, 5) * 2;
+          }
         }
-        return { art, score };
+        return { art, score, matchedTerms };
       })
-      .filter((x) => x.score > 0)
+      .filter((x) => {
+        if (terms.length >= 2) return x.matchedTerms >= 2 && x.score >= 6;
+        return x.score >= 4;
+      })
       .sort((a, b) => b.score - a.score);
 
     const elapsedMs = (performance.now() - t0).toFixed(1);
@@ -146,8 +157,8 @@ export default function ResearchHub() {
         title: q,
         pack: `Local Corpus Search (${corpus.length} articles)`,
         speed: `${elapsedMs} ms retrieval • 0 KB Network`,
-        answer: `No matching passages found in the ${corpus.length} bundled articles for "${q}". Try English topics like: "Ethereum", "Quantum computing", "Mixture of experts", "Photosynthesis", "Byzantine fault", "Fall of Rome", or "Hypothermia".`,
-        citation: "Honest abstention: 0 matching local passages (prevents hallucination).",
+        answer: `No reliable matching passages were found in the ${corpus.length} offline articles for "${q}". (Honest abstention: this topic is either not in the bundled packs or has not occurred.)`,
+        citation: "Honest abstention: 0 high-confidence local matches (prevents hallucination).",
       });
       return;
     }
