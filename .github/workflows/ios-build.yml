@@ -7,10 +7,41 @@ on:
     branches: [ main ]
 
 jobs:
-  swift-core-test:
+  build-ios-ipa:
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Run Swift Package Tests (macOS)
+
+      - name: Run Swift Core Unit Tests
         working-directory: ios
         run: swift test
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode Project & Build iOS App
+        working-directory: ios
+        run: |
+          xcodegen generate
+          xcodebuild -project OfflineResearch.xcodeproj \
+            -scheme OfflineResearch \
+            -sdk iphoneos \
+            -configuration Release \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            build
+
+      - name: Package Unsigned IPA
+        working-directory: ios
+        run: |
+          mkdir -p Payload
+          cp -r build/Build/Products/Release-iphoneos/OfflineResearch.app Payload/
+          zip -r OfflineResearch-unsigned.ipa Payload
+
+      - name: Upload IPA Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: OfflineResearch-iOS-IPA
+          path: ios/OfflineResearch-unsigned.ipa

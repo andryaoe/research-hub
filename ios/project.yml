@@ -1,0 +1,23 @@
+name: OfflineResearch
+options:
+  bundleIdPrefix: com.andryaoe
+  deploymentTarget:
+    iOS: "16.0"
+packages:
+  OfflineResearchCore:
+    path: .
+targets:
+  OfflineResearch:
+    type: application
+    platform: iOS
+    sources:
+      - path: App
+      - path: ../data/knowledge.db
+        buildPhase: resources
+    dependencies:
+      - package: OfflineResearchCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.andryaoe.offlineresearch
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
